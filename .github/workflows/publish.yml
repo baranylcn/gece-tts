@@ -13,6 +13,7 @@ jobs:
 
   publish:
     needs: ci
+    if: ${{ !cancelled() && needs.ci.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: pypi
