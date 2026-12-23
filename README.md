@@ -1,4 +1,4 @@
-![Gece](https://huggingface.co/baranyalcin/Gece-1/resolve/main/assets/banner.png)
+![Gece](https://raw.githubusercontent.com/baranylcn/gece-tts/main/assets/banner.png)
 
 # Gece
 
