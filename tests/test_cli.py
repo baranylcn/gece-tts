@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 
 import pytest
@@ -28,3 +29,12 @@ def test_bad_input_exits_without_a_file(model_dir: Path, tmp_path: Path, argumen
         main([*arguments, "-o", str(out), "--model-dir", str(model_dir)])
     assert error.value.code
     assert not out.exists()
+
+
+def test_hugging_face_token_hint_is_hidden(caplog: pytest.LogCaptureFixture) -> None:
+    with pytest.raises(SystemExit):
+        main(["--version"])
+    logger = logging.getLogger("huggingface_hub.utils._http")
+    logger.warning("You are sending unauthenticated requests to the HF Hub.")
+    logger.warning("Retrying in 1s")
+    assert [record.getMessage() for record in caplog.records] == ["Retrying in 1s"]

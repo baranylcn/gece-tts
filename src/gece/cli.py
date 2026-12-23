@@ -1,4 +1,5 @@
 import argparse
+import logging
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -28,7 +29,13 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _not_token_hint(record: logging.LogRecord) -> bool:
+    return "unauthenticated requests" not in record.getMessage()
+
+
 def main(argv: Sequence[str] | None = None) -> None:
+    # The model is public, so asking users for a Hugging Face token is only noise.
+    logging.getLogger("huggingface_hub.utils._http").addFilter(_not_token_hint)
     parser = _parser()
     args = parser.parse_args(argv)
     try:
