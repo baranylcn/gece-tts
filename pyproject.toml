@@ -1,0 +1,61 @@
+[project]
+name = "gece"
+version = "0.1.0"
+description = "Small single-voice Turkish text to speech that runs on a CPU"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Baran Yalçın" }]
+keywords = ["tts", "text-to-speech", "turkish", "speech-synthesis", "onnx", "cpu"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: Turkish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Typing :: Typed",
+]
+dependencies = [
+    "huggingface_hub>=0.30",
+    "normalizer-tr>=0.4,<0.5",
+    "numpy>=1.26",
+    "onnxruntime>=1.20",
+]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "pyright>=1.1.400", "pytest>=8", "ruff>=0.9", "twine>=6"]
+
+[project.urls]
+Repository = "https://github.com/baranylcn/gece-tts"
+Issues = "https://github.com/baranylcn/gece-tts/issues"
+Model = "https://huggingface.co/baranyalcin/Gece-1"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gece"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE", "/NOTICE"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"] # Turkish letters are intended
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "standard"
+pythonVersion = "3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

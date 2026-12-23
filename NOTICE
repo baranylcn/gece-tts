@@ -1,0 +1,12 @@
+gece
+Copyright 2026 Baran Yalçın
+
+This package is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Parts of the code are adapted from Okur (https://github.com/ahmethakanbesel/okur-tts),
+Copyright 2026 Ahmet Hakan Besel, Apache-2.0. Okur in turn follows the public description
+of EMA Lightning (https://huggingface.co/canberkkkkkk/ema-lightning, Apache-2.0).
+
+The model is not part of this package. It is downloaded from
+https://huggingface.co/baranyalcin/Gece-1 and licensed CC BY 4.0. Its decoder weights
+come from Okur (https://huggingface.co/ahakan/okur-tts), CC BY 4.0.
